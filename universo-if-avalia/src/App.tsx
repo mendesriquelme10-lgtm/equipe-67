@@ -12,8 +12,7 @@ const criteria = [
   { label: 'Critério 4', weight: '15%' }
 ];
 const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
-const apiUrl = import.meta.env.VITE_API_URL?.trim() ?? '';
-
+const apiUrl = '/api';
 export default function App() {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [error, setError] = useState('');
@@ -85,6 +84,14 @@ export default function App() {
     } catch (e) {
       setSubmitMessage((e instanceof Error ? e.message : 'Falha de comunicação.') + ' Nenhuma confirmação foi exibida. Se houve falha de rede, tente novamente sem alterar as notas para reutilizar a mesma tentativa.');
     } finally { setSubmitting(false); }
+    loadPublicRanking(apiUrl)
+  .then(items => {
+    setRanking(items);
+    setRankingError('');
+  })
+  .catch(() => {
+    setRankingError('Não foi possível atualizar o ranking.');
+  });
   }
 
   return <main>
