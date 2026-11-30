@@ -1,0 +1,8 @@
+
+{
+  "functions": {
+    "api/votar.ts": {
+      "includeFiles": "lib/{validation,tokens,votes,google}.ts"
+    }
+  }
+}
