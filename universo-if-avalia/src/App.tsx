@@ -79,7 +79,7 @@ export default function App() {
     setIdempotencyKey(key); setSubmitting(true); setSubmitMessage('Enviando avaliação e aguardando confirmação do servidor…');
     try {
       const result = await submitEvaluation(apiUrl, { action: 'evaluate', token, projectId: selected.id, scores: scores as number[], idempotencyKey: key });
-      setSubmitMessage('Avaliação confirmada. Recibo: ' + result.receipt);
+      setSubmitMessage('✓ Voto enviado com sucesso! Obrigado pela sua avaliação. Comprovante: ' + result.receipt);
       setToken(''); setIdempotencyKey('');
     } catch (e) {
       setSubmitMessage((e instanceof Error ? e.message : 'Falha de comunicação.') + ' Nenhuma confirmação foi exibida. Se houve falha de rede, tente novamente sem alterar as notas para reutilizar a mesma tentativa.');
@@ -93,7 +93,6 @@ export default function App() {
     setRankingError('Não foi possível atualizar o ranking.');
   });
   }
-
   return <main>
     <header className="hero">
       <nav><span className="brand">UNIVERSO <b>IF</b></span><span className="nav-tag">AVALIA 2026</span></nav>
@@ -167,7 +166,18 @@ export default function App() {
         <div className="score-preview"><span>Nota ponderada</span><strong>{preview === null ? '—' : preview.toFixed(2).replace('.', ',')}</strong><small>{complete ? 'Confira suas notas antes de enviar.' : 'Preencha os quatro critérios para calcular.'}</small></div>
         <label className="token-field"><span>Código de avaliação</span><input type="password" autoComplete="off" value={token} disabled={submitting} onChange={e => setToken(e.target.value.trim())} placeholder="Digite seu código individual" /></label>
         <button className={apiUrl && complete && token.length >= 20 && !submitting ? 'submit-enabled' : 'submit-disabled'} disabled={!apiUrl || !complete || token.length < 20 || submitting} onClick={handleSubmit}><LockKeyhole size={16}/>{submitting ? 'Enviando…' : 'Enviar avaliação'}</button>
-        {submitMessage && <p className="submit-message" role="status">{submitMessage}</p>}
+        {submitMessage && (
+  <p
+    className={`submit-message ${
+      submitMessage.startsWith('✓ Voto enviado')
+        ? 'submit-success'
+        : ''
+    }`}
+    role="status"
+  >
+    {submitMessage}
+  </p>
+)}
         {!apiUrl && <p className="evaluation-help">Envio bloqueado até configurar e homologar o endereço do Apps Script.</p>}
       </div>
       <p className="source-note">O envio só será liberado após integração e homologação do backend. Esta prévia não gera voto.</p></section></div>}
