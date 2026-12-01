@@ -14,7 +14,7 @@ A dupla visitante usa a interface **sem receber explicação**. A dupla autora n
 
 **Uma barreira observada:**
 
-> Pendente de execução presencial: o app precisa ser entregue a outra dupla por 60 segundos, sem explicação, para validar se o filtro parece acionável e se o estado ativo é compreendido.
+> Pendente de execução presencial: outra dupla ainda precisa usar o app por 60 segundos, sem explicação, para validar se o filtro parece acionável e se o estado ativo é compreendido.
 
 ### Autores
 
@@ -32,4 +32,4 @@ Depois da correção, a tarefa ficou mais clara? `sim / parcialmente / não`
 
 Comentário curto:
 
-> Pendente de confirmação da dupla visitante.
+> Pendente de confirmação da dupla visitante. A correção técnica já está registrada; não substitui o teste presencial.

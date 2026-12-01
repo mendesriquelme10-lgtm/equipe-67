@@ -1,6 +1,6 @@
 # Ticket individual — Aula 5
 
-Nome: ______________________________
+Nome: Equipe 67
 
 1. Qual barreira sua dupla encontrou **antes** de editar o código?
 

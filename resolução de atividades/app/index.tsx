@@ -34,6 +34,7 @@ export default function Index() {
           <Pressable
             onPress={alternarFiltro}
             accessibilityRole="button"
+            accessibilityLiveRegion="polite"
             accessibilityLabel={
               somenteAtencao
                 ? "Desativar filtro somente atenção"
@@ -41,6 +42,7 @@ export default function Index() {
             }
             accessibilityHint="Alterna os indicadores exibidos"
             accessibilityState={{ selected: somenteAtencao }}
+            hitSlop={4}
             style={({ pressed }) => [
               styles.botao,
               somenteAtencao && styles.botaoAtivo,
@@ -52,7 +54,7 @@ export default function Index() {
             </Text>
           </Pressable>
           <View style={styles.resumo}>
-            <Text style={styles.estadoFiltro}>
+            <Text accessibilityLiveRegion="polite" style={styles.estadoFiltro}>
               Filtro: {somenteAtencao ? "somente atenção" : "todos"}
             </Text>
             <Text style={styles.contagem}>{indicadoresVisiveis.length} exibidos</Text>
@@ -79,8 +81,8 @@ const styles = StyleSheet.create({
   titulo: { color: "#166534", fontSize: 30, fontWeight: "800" },
   introducao: { color: "#334155", fontSize: 16, lineHeight: 23, marginTop: 8 },
   aviso: { color: "#64748B", fontSize: 12, lineHeight: 18, marginTop: 8 },
-  controles: { alignItems: "center", flexDirection: "row", gap: 12, justifyContent: "space-between", marginTop: 20 },
-  botao: { backgroundColor: "#FFFFFF", borderColor: "#166534", borderRadius: 12, borderWidth: 2, minHeight: 48, justifyContent: "center", paddingHorizontal: 16, paddingVertical: 10 },
+  controles: { alignItems: "center", flexDirection: "row", flexWrap: "wrap", gap: 12, justifyContent: "space-between", marginTop: 20 },
+  botao: { backgroundColor: "#FFFFFF", borderColor: "#166534", borderRadius: 12, borderWidth: 2, minHeight: 48, minWidth: 48, justifyContent: "center", paddingHorizontal: 16, paddingVertical: 10 },
   botaoAtivo: { backgroundColor: "#166534" },
   botaoPressionado: { backgroundColor: "#DCFCE7", borderColor: "#0F5132" },
   textoBotao: { color: "#166534", fontSize: 14, fontWeight: "700" },
